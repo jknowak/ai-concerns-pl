@@ -6,25 +6,30 @@ A Python pipeline that mines what Polish lay internet users say and ask about AI
 
 ## Headline findings (current run)
 
-60 YouTube videos → 12,290 comments → 10,468 kept after cleaning → 6,029 about AI → 30 themes covering 58% of those texts (the rest is clustering noise).
+3 sources (60 YouTube videos, 150 Reddit threads from 9 Polish subreddits, ~4.8k Bluesky posts + 133 reply threads) → 43,851 texts → 38,236 kept after cleaning → 17,413 about AI → 36 themes covering 52% of those texts (the rest is clustering noise).
 
-| Topic | Share |
+| Topic | Share of clustered texts |
 |---|---|
-| Jobs / economy | 29.9% |
-| AI safety / x-risk | 29.6% |
-| Capabilities / hype | 18.4% |
-| Everyday use | 5.4% |
-| Regulation / politics | 5.1% |
-| Health | 3.4% |
-| Privacy | 1.4% |
+| Jobs / economy | 18.8% |
+| Other (quips, wordplay, meta) | 18.0% |
+| Everyday use | 14.5% |
+| Creativity / art | 13.1% |
+| Capabilities / hype | 10.4% |
+| Misinformation / deepfakes | 8.0% |
+| Regulation / politics | 7.2% |
+| AI safety / x-risk | 4.4% |
+| Health | 3.7% |
+| Big Tech power | 2.0% |
 
 Top 5 themes by size:
 
-1. AI job loss enriches corporations, impoverishes workers
-2. Mass unemployment: who will buy anything?
-3. Scattered sarcastic quips about AI (low coherence)
-4. AI is just a tool that makes mistakes
-5. Poland's place in the AI race
+1. Loose cynical quips about AI
+2. ChatGPT in daily life: useful but unreliable
+3. Poland's place in the AI race
+4. AI job loss will collapse consumer demand
+5. Will AI take our jobs?
+
+Adding Reddit and Bluesky shifted the mix away from the YouTube-only run (where jobs and x-risk were ~30% each): art, everyday use and deepfakes now show up as their own themes. Check the "Sources" column per theme in the report; some themes are mostly one platform.
 
 Full results: [out/report.pdf](out/report.pdf) · [out/report.md](out/report.md) · [out/clusters.csv](out/clusters.csv)
 
@@ -103,7 +108,7 @@ Data derived from public comments is shared for research purposes. If you are qu
 
 ## Costs
 
-About $1.40 of Claude usage and about 600 YouTube API quota units for a 60-video run (with the cache).
+About $1.40 of Claude usage and about 600 YouTube API quota units for the 60-video YouTube-only run. Adding Reddit and Bluesky (~31k more texts) cost about $2.40 more ($0.75 Haiku classification + $1.61 Opus labelling). Reddit and Bluesky collection is free but slow (rate limits); everything is cached.
 
 ## Limitations
 

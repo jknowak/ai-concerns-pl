@@ -1,47 +1,53 @@
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 3067.72it/s]
-Batches:   0%|          | 0/44 [00:00<?, ?it/s]Batches:   2%|▏         | 1/44 [00:10<07:29, 10.44s/it]Batches:   5%|▍         | 2/44 [00:21<07:26, 10.62s/it]Batches:   7%|▋         | 3/44 [00:31<07:01, 10.29s/it]Batches:   9%|▉         | 4/44 [00:40<06:35,  9.90s/it]Batches:  11%|█▏        | 5/44 [00:49<06:18,  9.70s/it]Batches:  14%|█▎        | 6/44 [00:57<05:48,  9.16s/it]Batches:  16%|█▌        | 7/44 [01:05<05:22,  8.73s/it]Batches:  18%|█▊        | 8/44 [01:14<05:11,  8.65s/it]Batches:  20%|██        | 9/44 [01:22<04:55,  8.45s/it]Batches:  23%|██▎       | 10/44 [01:30<04:42,  8.31s/it]Batches:  25%|██▌       | 11/44 [01:38<04:31,  8.23s/it]Batches:  27%|██▋       | 12/44 [01:46<04:24,  8.26s/it]Batches:  30%|██▉       | 13/44 [01:53<04:00,  7.75s/it]Batches:  32%|███▏      | 14/44 [01:59<03:37,  7.25s/it]Batches:  34%|███▍      | 15/44 [02:05<03:18,  6.86s/it]Batches:  36%|███▋      | 16/44 [02:10<02:57,  6.33s/it]Batches:  39%|███▊      | 17/44 [02:15<02:38,  5.88s/it]Batches:  41%|████      | 18/44 [02:19<02:22,  5.46s/it]Batches:  43%|████▎     | 19/44 [02:23<02:08,  5.14s/it]Batches:  45%|████▌     | 20/44 [02:28<01:56,  4.85s/it]Batches:  48%|████▊     | 21/44 [02:32<01:47,  4.67s/it]Batches:  50%|█████     | 22/44 [02:36<01:36,  4.37s/it]Batches:  52%|█████▏    | 23/44 [02:39<01:26,  4.11s/it]Batches:  55%|█████▍    | 24/44 [02:43<01:18,  3.91s/it]Batches:  57%|█████▋    | 25/44 [02:46<01:10,  3.71s/it]Batches:  59%|█████▉    | 26/44 [02:49<01:03,  3.53s/it]Batches:  61%|██████▏   | 27/44 [02:52<00:56,  3.31s/it]Batches:  64%|██████▎   | 28/44 [02:54<00:48,  3.06s/it]Batches:  66%|██████▌   | 29/44 [02:57<00:47,  3.14s/it]Batches:  68%|██████▊   | 30/44 [03:00<00:40,  2.88s/it]Batches:  70%|███████   | 31/44 [03:02<00:35,  2.71s/it]Batches:  73%|███████▎  | 32/44 [03:04<00:30,  2.54s/it]Batches:  75%|███████▌  | 33/44 [03:06<00:25,  2.36s/it]Batches:  77%|███████▋  | 34/44 [03:08<00:22,  2.27s/it]Batches:  80%|███████▉  | 35/44 [03:10<00:19,  2.13s/it]Batches:  82%|████████▏ | 36/44 [03:12<00:15,  2.00s/it]Batches:  84%|████████▍ | 37/44 [03:14<00:13,  1.95s/it]Batches:  86%|████████▋ | 38/44 [03:15<00:11,  1.87s/it]Batches:  89%|████████▊ | 39/44 [03:17<00:09,  1.84s/it]Batches:  91%|█████████ | 40/44 [03:18<00:06,  1.74s/it]Batches:  93%|█████████▎| 41/44 [03:20<00:04,  1.60s/it]Batches:  95%|█████████▌| 42/44 [03:21<00:02,  1.44s/it]Batches:  98%|█████████▊| 43/44 [03:22<00:01,  1.32s/it]Batches: 100%|██████████| 44/44 [03:22<00:00,  1.07s/it]Batches: 100%|██████████| 44/44 [03:22<00:00,  4.61s/it]
-  min_cluster_size=   5 → 365 clusters, noise 31%
-  min_cluster_size=   8 → 195 clusters, noise 31%
-  min_cluster_size=  10 → 144 clusters, noise 37%
-  min_cluster_size=  12 →  81 clusters, noise 34%
-  min_cluster_size=  15 →  64 clusters, noise 41%
-  min_cluster_size=  20 →  43 clusters, noise 38%
-  min_cluster_size=  25 →  37 clusters, noise 43%
-  min_cluster_size=  30 →  30 clusters, noise 42%
-  min_cluster_size=  40 →   3 clusters, noise 0%
-  min_cluster_size=  50 →   3 clusters, noise 0%
-  min_cluster_size=  75 →   3 clusters, noise 8%
-  min_cluster_size= 100 →   3 clusters, noise 9%
-[cluster] N=6029 min_cluster_size=30 clusters=30 noise=42%
-[label] estimated cost ≈ $2.37 (claude-opus-5-5, ~143k in / ~90k out)
-  cluster 3: AI is just a tool that makes mistakes
-  cluster 0: AI job loss enriches corporations, impoverishes workers
-  cluster 2: Scattered sarcastic quips about AI
-  cluster 1: Mass unemployment: who will buy anything?
-  cluster 6: Fatalism: AI will doom humanity
-  cluster 4: Poland's place in the AI race
-  cluster 7: Is AI just another technological revolution?
-  cluster 5: ChatGPT relationships: attachment, sycophancy, replacing people
-  cluster 11: AI as the next stage of evolution
-  cluster 10: Humanoid robots: replacing or subjugating humans
-  cluster 8: Discrediting AI pundits' expertise and motives
-  cluster 9: AI will doom humanity — via human nature
-  cluster 12: Kids turning to AI instead of people
-  cluster 13: AI progress pace: revolution or bubble?
-  cluster 15: Can AI be conscious or have a soul?
-  cluster 14: AI replacing doctors amid healthcare frustration
-  cluster 16: Superintelligence escaping control, threatening humanity
-  cluster 18: Are LLMs just statistics or real thinking?
-  cluster 17: AI cybersecurity, sandbox escapes, data privacy
-  cluster 19: Pull the plug: shut off power/internet
-  cluster 22: Scattered conversational replies about AI
-  cluster 20: Jokes, mockery and indifference toward AI
-  cluster 23: AI as nuclear bomb: arms race, weapons
-  cluster 21: Dispute: rational fear or fearmongering
-  cluster 25: AI agents: grammar, jobs, trust
-  cluster 24: What is intelligence versus wisdom?
-  cluster 26: AI extinction, aliens, cosmic speculation
-  cluster 27: Arguments over how AI models really work
-  cluster 28: Terminator is becoming a documentary
-  cluster 29: AI as elite tool for enslaving people
-[label] labelled=30 actual_cost=$1.260
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 2698.85it/s]
+Batches:   0%|          | 0/179 [00:00<?, ?it/s]Batches:   1%|          | 1/179 [00:08<26:14,  8.85s/it]Batches:   1%|          | 2/179 [00:16<24:27,  8.29s/it]Batches:   2%|▏         | 3/179 [00:24<23:31,  8.02s/it]Batches:   2%|▏         | 4/179 [00:32<23:15,  7.97s/it]Batches:   3%|▎         | 5/179 [00:40<22:52,  7.89s/it]Batches:   3%|▎         | 6/179 [00:48<23:01,  7.99s/it]Batches:   4%|▍         | 7/179 [00:56<22:46,  7.95s/it]Batches:   4%|▍         | 8/179 [01:04<22:36,  7.93s/it]Batches:   5%|▌         | 9/179 [01:11<22:15,  7.86s/it]Batches:   6%|▌         | 10/179 [01:19<21:54,  7.78s/it]Batches:   6%|▌         | 11/179 [01:27<21:49,  7.79s/it]Batches:   7%|▋         | 12/179 [01:34<21:40,  7.79s/it]Batches:   7%|▋         | 13/179 [01:42<21:27,  7.75s/it]Batches:   8%|▊         | 14/179 [01:50<21:33,  7.84s/it]Batches:   8%|▊         | 15/179 [01:58<21:22,  7.82s/it]Batches:   9%|▉         | 16/179 [02:06<21:12,  7.81s/it]Batches:   9%|▉         | 17/179 [02:13<21:02,  7.79s/it]Batches:  10%|█         | 18/179 [02:21<21:00,  7.83s/it]Batches:  11%|█         | 19/179 [02:29<20:42,  7.77s/it]Batches:  11%|█         | 20/179 [02:37<20:26,  7.71s/it]Batches:  12%|█▏        | 21/179 [02:44<20:26,  7.76s/it]Batches:  12%|█▏        | 22/179 [02:52<20:18,  7.76s/it]Batches:  13%|█▎        | 23/179 [03:00<20:05,  7.73s/it]Batches:  13%|█▎        | 24/179 [03:07<19:47,  7.66s/it]Batches:  14%|█▍        | 25/179 [03:15<19:50,  7.73s/it]Batches:  15%|█▍        | 26/179 [03:23<19:42,  7.73s/it]Batches:  15%|█▌        | 27/179 [03:31<19:27,  7.68s/it]Batches:  16%|█▌        | 28/179 [03:38<19:23,  7.71s/it]Batches:  16%|█▌        | 29/179 [03:46<19:18,  7.72s/it]Batches:  17%|█▋        | 30/179 [03:54<19:14,  7.75s/it]Batches:  17%|█▋        | 31/179 [04:02<19:08,  7.76s/it]Batches:  18%|█▊        | 32/179 [04:09<19:00,  7.76s/it]Batches:  18%|█▊        | 33/179 [04:17<18:49,  7.74s/it]Batches:  19%|█▉        | 34/179 [04:25<18:42,  7.74s/it]Batches:  20%|█▉        | 35/179 [04:32<18:26,  7.68s/it]Batches:  20%|██        | 36/179 [04:40<18:17,  7.67s/it]Batches:  21%|██        | 37/179 [04:47<17:59,  7.60s/it]Batches:  21%|██        | 38/179 [04:55<17:49,  7.59s/it]Batches:  22%|██▏       | 39/179 [05:02<17:35,  7.54s/it]Batches:  22%|██▏       | 40/179 [05:10<17:14,  7.44s/it]Batches:  23%|██▎       | 41/179 [05:17<17:01,  7.40s/it]Batches:  23%|██▎       | 42/179 [05:24<16:39,  7.30s/it]Batches:  24%|██▍       | 43/179 [05:31<16:10,  7.13s/it]Batches:  25%|██▍       | 44/179 [05:38<15:49,  7.03s/it]Batches:  25%|██▌       | 45/179 [05:44<15:34,  6.97s/it]Batches:  26%|██▌       | 46/179 [05:51<15:07,  6.82s/it]Batches:  26%|██▋       | 47/179 [05:58<14:53,  6.77s/it]Batches:  27%|██▋       | 48/179 [06:05<14:55,  6.84s/it]Batches:  27%|██▋       | 49/179 [06:11<14:38,  6.76s/it]Batches:  28%|██▊       | 50/179 [06:17<14:04,  6.55s/it]Batches:  28%|██▊       | 51/179 [06:24<13:50,  6.49s/it]Batches:  29%|██▉       | 52/179 [06:29<13:11,  6.23s/it]Batches:  30%|██▉       | 53/179 [06:35<12:39,  6.03s/it]Batches:  30%|███       | 54/179 [06:41<12:34,  6.03s/it]Batches:  31%|███       | 55/179 [06:47<12:22,  5.99s/it]Batches:  31%|███▏      | 56/179 [06:53<12:25,  6.06s/it]Batches:  32%|███▏      | 57/179 [06:59<12:15,  6.03s/it]Batches:  32%|███▏      | 58/179 [07:04<11:52,  5.89s/it]Batches:  33%|███▎      | 59/179 [07:10<11:39,  5.83s/it]Batches:  34%|███▎      | 60/179 [07:16<11:23,  5.74s/it]Batches:  34%|███▍      | 61/179 [07:21<11:16,  5.74s/it]Batches:  35%|███▍      | 62/179 [07:26<10:48,  5.54s/it]Batches:  35%|███▌      | 63/179 [07:32<10:30,  5.44s/it]Batches:  36%|███▌      | 64/179 [07:38<10:51,  5.67s/it]Batches:  36%|███▋      | 65/179 [07:43<10:35,  5.58s/it]Batches:  37%|███▋      | 66/179 [07:50<11:19,  6.01s/it]Batches:  37%|███▋      | 67/179 [07:56<10:54,  5.85s/it]Batches:  38%|███▊      | 68/179 [08:01<10:43,  5.79s/it]Batches:  39%|███▊      | 69/179 [08:06<10:12,  5.57s/it]Batches:  39%|███▉      | 70/179 [08:12<10:01,  5.51s/it]Batches:  40%|███▉      | 71/179 [08:18<10:19,  5.73s/it]Batches:  40%|████      | 72/179 [08:23<09:59,  5.61s/it]Batches:  41%|████      | 73/179 [08:28<09:20,  5.29s/it]Batches:  41%|████▏     | 74/179 [08:33<09:09,  5.24s/it]Batches:  42%|████▏     | 75/179 [08:38<08:49,  5.09s/it]Batches:  42%|████▏     | 76/179 [08:43<08:35,  5.00s/it]Batches:  43%|████▎     | 77/179 [08:47<08:24,  4.95s/it]Batches:  44%|████▎     | 78/179 [08:52<08:10,  4.85s/it]Batches:  44%|████▍     | 79/179 [08:57<08:00,  4.80s/it]Batches:  45%|████▍     | 80/179 [09:01<07:53,  4.78s/it]Batches:  45%|████▌     | 81/179 [09:06<07:43,  4.73s/it]Batches:  46%|████▌     | 82/179 [09:11<07:31,  4.66s/it]Batches:  46%|████▋     | 83/179 [09:15<07:18,  4.57s/it]Batches:  47%|████▋     | 84/179 [09:19<07:10,  4.54s/it]Batches:  47%|████▋     | 85/179 [09:24<07:14,  4.62s/it]Batches:  48%|████▊     | 86/179 [09:28<06:55,  4.47s/it]Batches:  49%|████▊     | 87/179 [09:33<06:44,  4.40s/it]Batches:  49%|████▉     | 88/179 [09:37<06:32,  4.32s/it]Batches:  50%|████▉     | 89/179 [09:41<06:37,  4.42s/it]Batches:  50%|█████     | 90/179 [09:45<06:21,  4.29s/it]Batches:  51%|█████     | 91/179 [09:49<06:13,  4.24s/it]Batches:  51%|█████▏    | 92/179 [09:54<06:05,  4.20s/it]Batches:  52%|█████▏    | 93/179 [09:57<05:51,  4.09s/it]Batches:  53%|█████▎    | 94/179 [10:01<05:44,  4.05s/it]Batches:  53%|█████▎    | 95/179 [10:05<05:40,  4.05s/it]Batches:  54%|█████▎    | 96/179 [10:10<05:39,  4.10s/it]Batches:  54%|█████▍    | 97/179 [10:14<05:43,  4.19s/it]Batches:  55%|█████▍    | 98/179 [10:18<05:36,  4.15s/it]Batches:  55%|█████▌    | 99/179 [10:22<05:23,  4.04s/it]Batches:  56%|█████▌    | 100/179 [10:26<05:19,  4.05s/it]Batches:  56%|█████▋    | 101/179 [10:30<05:28,  4.22s/it]Batches:  57%|█████▋    | 102/179 [10:34<05:07,  3.99s/it]Batches:  58%|█████▊    | 103/179 [10:38<05:03,  3.99s/it]Batches:  58%|█████▊    | 104/179 [10:41<04:49,  3.86s/it]Batches:  59%|█████▊    | 105/179 [10:46<05:02,  4.09s/it]Batches:  59%|█████▉    | 106/179 [10:51<05:10,  4.26s/it]Batches:  60%|█████▉    | 107/179 [10:54<04:53,  4.08s/it]Batches:  60%|██████    | 108/179 [10:58<04:48,  4.07s/it]Batches:  61%|██████    | 109/179 [11:03<04:45,  4.08s/it]Batches:  61%|██████▏   | 110/179 [11:06<04:17,  3.74s/it]Batches:  62%|██████▏   | 111/179 [11:09<04:02,  3.57s/it]Batches:  63%|██████▎   | 112/179 [11:12<03:55,  3.51s/it]Batches:  63%|██████▎   | 113/179 [11:16<03:50,  3.50s/it]Batches:  64%|██████▎   | 114/179 [11:20<03:57,  3.66s/it]Batches:  64%|██████▍   | 115/179 [11:23<03:45,  3.53s/it]Batches:  65%|██████▍   | 116/179 [11:26<03:30,  3.35s/it]Batches:  65%|██████▌   | 117/179 [11:30<03:36,  3.50s/it]Batches:  66%|██████▌   | 118/179 [11:33<03:25,  3.36s/it]Batches:  66%|██████▋   | 119/179 [11:36<03:19,  3.32s/it]Batches:  67%|██████▋   | 120/179 [11:39<03:14,  3.29s/it]Batches:  68%|██████▊   | 121/179 [11:42<03:10,  3.29s/it]Batches:  68%|██████▊   | 122/179 [11:46<03:08,  3.31s/it]Batches:  69%|██████▊   | 123/179 [11:49<03:05,  3.31s/it]Batches:  69%|██████▉   | 124/179 [11:52<02:59,  3.26s/it]Batches:  70%|██████▉   | 125/179 [11:55<02:51,  3.17s/it]Batches:  70%|███████   | 126/179 [11:58<02:51,  3.23s/it]Batches:  71%|███████   | 127/179 [12:02<02:49,  3.26s/it]Batches:  72%|███████▏  | 128/179 [12:05<02:49,  3.31s/it]Batches:  72%|███████▏  | 129/179 [12:09<02:45,  3.32s/it]Batches:  73%|███████▎  | 130/179 [12:11<02:33,  3.13s/it]Batches:  73%|███████▎  | 131/179 [12:14<02:28,  3.09s/it]Batches:  74%|███████▎  | 132/179 [12:17<02:27,  3.13s/it]Batches:  74%|███████▍  | 133/179 [12:21<02:27,  3.20s/it]Batches:  75%|███████▍  | 134/179 [12:24<02:22,  3.16s/it]Batches:  75%|███████▌  | 135/179 [12:27<02:14,  3.05s/it]Batches:  76%|███████▌  | 136/179 [12:29<02:06,  2.95s/it]Batches:  77%|███████▋  | 137/179 [12:32<02:03,  2.94s/it]Batches:  77%|███████▋  | 138/179 [12:36<02:03,  3.02s/it]Batches:  78%|███████▊  | 139/179 [12:38<01:53,  2.83s/it]Batches:  78%|███████▊  | 140/179 [12:41<01:50,  2.84s/it]Batches:  79%|███████▉  | 141/179 [12:44<01:52,  2.95s/it]Batches:  79%|███████▉  | 142/179 [12:47<01:47,  2.91s/it]Batches:  80%|███████▉  | 143/179 [12:49<01:40,  2.79s/it]Batches:  80%|████████  | 144/179 [12:52<01:39,  2.86s/it]Batches:  81%|████████  | 145/179 [12:55<01:34,  2.79s/it]Batches:  82%|████████▏ | 146/179 [12:57<01:26,  2.61s/it]Batches:  82%|████████▏ | 147/179 [13:00<01:21,  2.55s/it]Batches:  83%|████████▎ | 148/179 [13:02<01:19,  2.56s/it]Batches:  83%|████████▎ | 149/179 [13:04<01:12,  2.42s/it]Batches:  84%|████████▍ | 150/179 [13:07<01:12,  2.51s/it]Batches:  84%|████████▍ | 151/179 [13:10<01:12,  2.58s/it]Batches:  85%|████████▍ | 152/179 [13:12<01:05,  2.44s/it]Batches:  85%|████████▌ | 153/179 [13:15<01:07,  2.60s/it]Batches:  86%|████████▌ | 154/179 [13:17<01:05,  2.60s/it]Batches:  87%|████████▋ | 155/179 [13:20<01:01,  2.58s/it]Batches:  87%|████████▋ | 156/179 [13:22<00:54,  2.37s/it]Batches:  88%|████████▊ | 157/179 [13:24<00:51,  2.32s/it]Batches:  88%|████████▊ | 158/179 [13:26<00:48,  2.30s/it]Batches:  89%|████████▉ | 159/179 [13:29<00:46,  2.33s/it]Batches:  89%|████████▉ | 160/179 [13:31<00:42,  2.26s/it]Batches:  90%|████████▉ | 161/179 [13:33<00:39,  2.20s/it]Batches:  91%|█████████ | 162/179 [13:35<00:36,  2.16s/it]Batches:  91%|█████████ | 163/179 [13:37<00:31,  2.00s/it]Batches:  92%|█████████▏| 164/179 [13:38<00:29,  1.97s/it]Batches:  92%|█████████▏| 165/179 [13:40<00:25,  1.84s/it]Batches:  93%|█████████▎| 166/179 [13:42<00:25,  1.94s/it]Batches:  93%|█████████▎| 167/179 [13:44<00:24,  2.04s/it]Batches:  94%|█████████▍| 168/179 [13:46<00:21,  1.96s/it]Batches:  94%|█████████▍| 169/179 [13:48<00:18,  1.84s/it]Batches:  95%|█████████▍| 170/179 [13:50<00:16,  1.82s/it]Batches:  96%|█████████▌| 171/179 [13:51<00:13,  1.74s/it]Batches:  96%|█████████▌| 172/179 [13:53<00:11,  1.70s/it]Batches:  97%|█████████▋| 173/179 [13:54<00:09,  1.61s/it]Batches:  97%|█████████▋| 174/179 [13:55<00:07,  1.55s/it]Batches:  98%|█████████▊| 175/179 [13:57<00:05,  1.44s/it]Batches:  98%|█████████▊| 176/179 [13:58<00:04,  1.41s/it]Batches:  99%|█████████▉| 177/179 [13:59<00:02,  1.38s/it]Batches:  99%|█████████▉| 178/179 [14:00<00:01,  1.24s/it]Batches: 100%|██████████| 179/179 [14:00<00:00,  1.10it/s]Batches: 100%|██████████| 179/179 [14:00<00:00,  4.70s/it]
+  min_cluster_size=   5 → 971 clusters, noise 37%
+  min_cluster_size=   8 → 469 clusters, noise 38%
+  min_cluster_size=  10 → 292 clusters, noise 42%
+  min_cluster_size=  12 → 208 clusters, noise 45%
+  min_cluster_size=  15 → 148 clusters, noise 45%
+  min_cluster_size=  20 → 104 clusters, noise 49%
+  min_cluster_size=  25 →  69 clusters, noise 46%
+  min_cluster_size=  30 →  52 clusters, noise 43%
+  min_cluster_size=  40 →  45 clusters, noise 47%
+  min_cluster_size=  50 →  36 clusters, noise 48%
+  min_cluster_size=  75 →  27 clusters, noise 49%
+  min_cluster_size= 100 →  22 clusters, noise 51%
+[cluster] N=17413 min_cluster_size=50 clusters=36 noise=48%
+[label] estimated cost ≈ $2.96 (claude-opus-5-5, ~201k in / ~108k out)
+  cluster 1: ChatGPT in daily life: useful but unreliable
+  cluster 2: Poland's place in the AI race
+  cluster 0: Loose cynical quips about AI
+  cluster 3: AI job loss will collapse consumer demand
+  cluster 6: AI vs. graphic artists and real art
+  cluster 5: Wordplay: artificial intelligence, natural stupidity
+  cluster 4: Will AI take our jobs?
+  cluster 7: AI as atomic bomb: inevitable human doom
+  cluster 8: Dead internet: bots and AI slop
+  cluster 9: AI-generated music: quality and reception
+  cluster 10: AI in medicine: better than doctors or risky?
+  cluster 11: AI in programming: replacement or changed role?
+  cluster 14: Will AI robots replace physical labour?
+  cluster 13: Spotting AI-generated content and slop
+  cluster 12: Irritation with AI-generated advertising
+  cluster 15: LLMs are just statistical next-token predictors
+  cluster 16: AI slop flooding games and Steam
+  cluster 18: Translators displaced by machine translation
+  cluster 17: Technological progress: inevitable boon or harm
+  cluster 19: Can you tell AI-written text apart
+  cluster 22: Can AI be conscious?
+  cluster 20: Who is really an AI expert?
+  cluster 21: AI replacing Google search: better or hallucinating?
+  cluster 23: AI hardware: RAM/GPU prices, NPUs, local models
+  cluster 26: AI training as copyright theft
+  cluster 25: AI is just a tool – needs skill and verification
+  cluster 24: AI costs: cheap replacement or subsidised bubble?
+  cluster 27: OpenAI as unprofitable hype bubble
+  cluster 29: Others don't understand what AI really is
+  cluster 28: Kids, AI companions and failing parents
+  cluster 30: EU AI Act vs European competitiveness
+  cluster 31: AI in phones, assistants and hotline bots
+  cluster 33: AI-written books and the literary market
+  cluster 32: AI as next evolutionary stage replacing humans
+  cluster 34: AI, bots and political manipulation in democracy
+  cluster 35: AI investment bubble and its bursting
+[label] labelled=36 actual_cost=$1.610
