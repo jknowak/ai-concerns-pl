@@ -31,6 +31,8 @@ Top 5 themes by size:
 
 Adding Reddit and Bluesky shifted the mix away from the YouTube-only run (where jobs and x-risk were ~30% each): art, everyday use and deepfakes now show up as their own themes. Check the "Sources" column per theme in the report; some themes are mostly one platform.
 
+![Each platform talks about a different side of AI](out/charts/platforms.png)
+
 Full results: [out/report.pdf](out/report.pdf) · [out/report.md](out/report.md) · [out/clusters.csv](out/clusters.csv)
 
 ## Pipeline
@@ -41,7 +43,7 @@ flowchart LR
   B --> C[classify<br>Claude Haiku:<br>about AI?]
   C --> D[cluster<br>multilingual embeddings<br>UMAP + HDBSCAN]
   D --> E[label<br>Claude Opus: themes<br>+ inferred questions]
-  E --> F[report<br>md / csv / pdf]
+  E --> F[report<br>md / csv / pdf<br>+ charts]
 ```
 
 ## Setup
@@ -89,11 +91,13 @@ Any Claude stage whose estimated cost exceeds `llm.budget_usd` (default $5) abor
 | `llm.budget_usd` | 5.0 | Per-stage cost guard |
 | `embedding.model` | paraphrase-multilingual-mpnet-base-v2 | Sentence embeddings |
 | `clustering.*` | 15–40 target clusters | UMAP / HDBSCAN settings |
-| `report.*` | 15 questions, 4 quotes | Report size |
+| `report.top_n_questions` | null (= all themes) | How many themes get an expanded section (summary, questions, quotes) |
+| `report.quotes_per_cluster` | 4 | Quotes per theme |
 
 ## Outputs
 
-- `out/report.md`, `out/report.pdf`: ranked themes, inferred questions per theme, representative quotes with links, caveats
+- `out/report.md`, `out/report.pdf`: charts, ranked themes, an expanded section per theme (summary, stats, inferred questions, representative quotes with links), caveats
+- `out/charts/*.png`: topic shares, topic mix by platform, all themes by size, single-thread concentration
 - `out/clusters.csv`: one row per theme
 - `data/corpus.sqlite`: anonymised corpus (items, clusters, runs)
 - `data/*.log`: per-stage logs

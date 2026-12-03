@@ -19,6 +19,7 @@ tr { page-break-inside: avoid; }
 details { margin: 0.3em 0; } summary { font-weight: bold; }
 blockquote { margin: 0.3em 0 0.3em 1em; padding-left: 0.8em; border-left: 3px solid #bbb; color: #333; }
 code { font-size: 9pt; }
+img { display: block; max-width: 100%; max-height: 180mm; margin: 0.8em auto; page-break-inside: avoid; }
 """
 
 

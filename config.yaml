@@ -81,6 +81,6 @@ clustering:
   random_state: 42
 
 report:
-  top_n_questions: 15
+  top_n_questions: null          # null = expanded section for every theme
   quotes_per_cluster: 4
   sample_per_cluster_for_llm: 40

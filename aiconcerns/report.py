@@ -7,6 +7,7 @@ import sqlite3
 
 import pandas as pd
 
+from . import charts
 from .config import OUT
 
 TOPIC_PL = {"ai_safety_xrisk": "AI safety / x-risk"}
@@ -66,7 +67,14 @@ def run(con: sqlite3.Connection, cfg: dict) -> None:
              f"({100*len(clustered)/max(N,1):.0f}%) fall into **{len(df)}** clusters; "
              f"the rest is HDBSCAN noise (too idiosyncratic to group).")
     L.append("")
-    L.append("## 1. Ranked themes")
+    topics = meta["topic"] if "topic" in meta else pd.Series(dtype=str)
+    made = charts.run(df, clustered.assign(topic=clustered.cluster.map(topics).fillna("other")), N, cfg, OUT)
+    L.append("## 1. Charts")
+    L.append("")
+    for fn, alt in made:
+        L.append(f"![{alt}](charts/{fn})")
+        L.append("")
+    L.append("## 2. Ranked themes")
     L.append("")
     L.append("Ranked by size. **Eng. rank** = rank when each text counts `1 + ln(1 + likes)`. "
              "**1 thread** = share of the cluster coming from its single biggest source video / Reddit post / Bluesky thread "
@@ -82,15 +90,18 @@ def run(con: sqlite3.Connection, cfg: dict) -> None:
                  f"„{_md_cell(q)}” |")
     L.append("")
 
-    L.append("## 2. Questions to answer, by theme")
+    n_q = cfg["report"].get("top_n_questions") or len(df)
+    L.append("## 3. Questions to answer, by theme")
     L.append("")
-    L.append(f"Top {cfg['report']['top_n_questions']} themes by size. Questions are inferred "
+    L.append(f"{'All' if n_q >= len(df) else 'Top'} {min(n_q, len(df))} themes by size. Questions are inferred "
              "(\"what would this person need to hear?\"), not quoted. ⚠️ marks AI-safety / x-risk.")
     L.append("")
-    for _, r in df.head(cfg["report"]["top_n_questions"]).iterrows():
+    for _, r in df.head(n_q).iterrows():
         L.append(f"### {r.rank_size}. {r.label_en} — *{r.label_pl}*")
         L.append(f"{r.summary}  ")
-        L.append(f"`{r.type}` · `{r.topic}` · {r['size']} texts")
+        L.append(f"`{r.type}` · `{r.topic}` · {r['size']} texts ({r.pct_corpus:.1f}%) · "
+                 f"engagement rank {r.rank_eng} · sources: {r.by_source} · "
+                 f"{r.top_parent_share:.0%} from one thread · coherence {r.coherence}/5")
         L.append("")
         for qn in r.questions:
             flag = "⚠️ " if qn["topic"] == "ai_safety_xrisk" else ""
@@ -103,13 +114,13 @@ def run(con: sqlite3.Connection, cfg: dict) -> None:
             L.append("</details>")
         L.append("")
 
-    L.append("## 3. Search questions (Google Trends)")
+    L.append("## 4. Search questions (Google Trends)")
     L.append("")
     L.append("_Not collected yet — the Trends collector is not built in this run._")
     L.append("")
 
     # caveats
-    L.append("## 4. Caveats")
+    L.append("## 5. Caveats")
     L.append("")
     src = items.groupby("source").agg(
         collected=("id", "size"),
