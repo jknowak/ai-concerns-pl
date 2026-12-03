@@ -60,11 +60,12 @@ def _text_of(resp) -> str:
 # --------------------------------------------------------------------------- classify
 
 CLASSIFY_SYSTEM = """Jesteś filtrem korpusu dla badania opinii publicznej o sztucznej inteligencji.
-Dostajesz ponumerowane komentarze internautów (z tytułem materiału, pod którym padły, jako kontekst).
+Dostajesz ponumerowane komentarze i posty internautów (z YouTube, Reddita, Bluesky; z tytułem materiału
+lub wątku, pod którym padły, jako kontekst).
 Dla każdego zdecyduj: about_ai = true, jeśli komentarz SAM wyraża opinię, obawę, pytanie, argument,
 żart lub doświadczenie dotyczące AI / sztucznej inteligencji / chatbotów / automatyzacji przez AI
 / ryzyka i bezpieczeństwa AI / firm i ludzi z branży AI w kontekście AI.
-about_ai = false dla: pochwał lub krytyki samego filmu/autora, pozdrowień, off-topicu, polityki
+about_ai = false dla: pochwał lub krytyki samego materiału (filmu, artykułu, posta) lub jego autora, pozdrowień, off-topicu, polityki
 bez związku z AI, sporów osobistych, komentarzy niezrozumiałych bez kontekstu.
 Zwróć wynik dla każdego numeru."""
 

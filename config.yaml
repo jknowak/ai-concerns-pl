@@ -29,6 +29,33 @@ sources:
     region_code: PL
     relevance_language: pl
 
+  reddit:                       # via Arctic Shift archive, no key needed
+    enabled: true
+    subreddits: [Polska, PolskaPolityka, Polska_wpz, warszawa, krakow, Wroclaw, poznan, gdansk, lodz]
+    keywords:                   # full-text search; Polish inflection matters, so list forms
+      - sztuczna inteligencja
+      - sztucznej inteligencji
+      - sztuczną inteligencję
+      - AI
+      - ChatGPT
+      - chatbot
+      - deepfake
+    max_posts_per_query: 200
+    min_comments: 5             # skip posts nobody discussed
+    max_posts: 150              # most-commented first
+    max_comments_per_post: 500
+    min_interval_s: 1.5         # Arctic Shift rate-limits hard; be gentle
+
+  bluesky:                      # public AppView, no account needed
+    enabled: true
+    keywords: null              # null = use top-level keywords
+    sort: top                   # top | latest
+    window_days: 30             # search can't paginate without login: ≤100 posts per keyword per window
+    min_replies_for_thread: 3
+    max_threads: 150
+    max_replies_per_thread: 200
+    min_interval_s: 0.5
+
 cleaning:
   min_words: 5
   min_polish_confidence: 0.5

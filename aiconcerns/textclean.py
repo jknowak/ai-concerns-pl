@@ -14,7 +14,8 @@ from .db import log
 # YouTube plainText often renders mentions as "@x@handle"; handles may contain digits/hyphens.
 _HANDLE = re.compile(r"(?<![\w.])@+(?:\w@)?[\w.\-]{2,}|(?<!\w)/?u/[\w\-]{3,}", re.UNICODE)
 _EMAIL = re.compile(r"[\w.+\-]+@[\w\-]+\.[\w.\-]+")
-_URL = re.compile(r"https?://\S+|www\.\S+")
+# bare "domain.tld/path" too: Bluesky shows shortened links without a scheme
+_URL = re.compile(r"https?://\S+|www\.\S+|\b[\w\-]+(?:\.[\w\-]+)*\.(?:pl|com|org|net|eu|io|app|social|be|ly|gl|co|tv)/\S*")
 _WS = re.compile(r"\s+")
 
 

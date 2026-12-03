@@ -2,7 +2,7 @@
 
 *Co zwykli Polacy piszą i pytają o sztuczną inteligencję — z komentarzy do klastrów tematów i pytań do FAQ.*
 
-A Python pipeline that mines what Polish lay internet users say and ask about AI. The goal is to understand their real concerns and questions so that answers and FAQs can be written for them. Current source: YouTube comments. More sources are planned (see Roadmap).
+A Python pipeline that mines what Polish lay internet users say and ask about AI. The goal is to understand their real concerns and questions so that answers and FAQs can be written for them. Sources: YouTube comments, Reddit (Polish subreddits) and Bluesky (posts tagged Polish). More are planned (see Roadmap).
 
 ## Headline findings (current run)
 
@@ -32,7 +32,7 @@ Full results: [out/report.pdf](out/report.pdf) · [out/report.md](out/report.md)
 
 ```mermaid
 flowchart LR
-  A[collect<br>YouTube comments] --> B[clean<br>anonymise, dedupe,<br>Polish only]
+  A[collect<br>YouTube · Reddit · Bluesky] --> B[clean<br>anonymise, dedupe,<br>Polish only]
   B --> C[classify<br>Claude Haiku:<br>about AI?]
   C --> D[cluster<br>multilingual embeddings<br>UMAP + HDBSCAN]
   D --> E[label<br>Claude Opus: themes<br>+ inferred questions]
@@ -45,7 +45,7 @@ flowchart LR
 python3 -m venv .venv && . .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # optional, CPU build
 pip install -r requirements.txt
-cp .env.example .env    # then fill in YOUTUBE_API_KEY and ANTHROPIC_API_KEY
+cp .env.example .env    # then fill in YOUTUBE_API_KEY and ANTHROPIC_API_KEY (Reddit and Bluesky need no keys)
 ```
 
 The PDF stage needs headless Google Chrome (`google-chrome` on PATH).
@@ -55,6 +55,7 @@ The PDF stage needs headless Google Chrome (`google-chrome` on PATH).
 ```bash
 python run.py all                # everything
 python run.py collect            # or one stage: collect | clean | classify | cluster | report | pdf
+python run.py collect --source reddit,bluesky   # only some collectors
 python run.py classify --yes     # approve a Claude stage whose estimate exceeds the budget
 ```
 
@@ -70,6 +71,12 @@ Any Claude stage whose estimated cost exceeds `llm.budget_usd` (default $5) abor
 | `sources.youtube.max_comment_threads_per_video` | 300 | Top-level threads per video |
 | `sources.youtube.max_replies_per_thread` | 50 | Replies per thread |
 | `sources.youtube.order` | relevance | `relevance` / `viewCount` / `date` |
+| `sources.reddit.subreddits` | Polska, PolskaPolityka, … | Subreddits searched (via Arctic Shift archive) |
+| `sources.reddit.keywords` | 7 terms incl. inflected forms | Full-text post search terms |
+| `sources.reddit.max_posts` / `min_comments` | 150 / 5 | Most-commented matching posts whose comment trees are pulled |
+| `sources.bluesky.keywords` | null (= top-level) | Search terms, `lang=pl` |
+| `sources.bluesky.window_days` | 30 | Date-window size (no-login search can't paginate, so ≤100 hits per keyword per window) |
+| `sources.bluesky.max_threads` | 150 | Most-replied root posts whose reply threads are pulled |
 | `cleaning.min_words` | 5 | Drop shorter texts |
 | `cleaning.min_polish_confidence` | 0.5 | Language filter threshold |
 | `cleaning.near_dup_threshold` | 0.85 | MinHash Jaccard on word 3-shingles |
@@ -88,9 +95,9 @@ Any Claude stage whose estimated cost exceeds `llm.budget_usd` (default $5) abor
 
 ## Data and privacy
 
-The texts are public YouTube comments. The repo contains the anonymised corpus (`data/corpus.sqlite`): no author names or channel IDs are stored, and the pipeline strips @handles, e-mail addresses and URLs from text (heuristic regex; open an issue if you spot a leftover handle). The `parent_context` column holds the video title and channel name (public creators).
+The texts are public YouTube comments, Reddit posts/comments (fetched from the [Arctic Shift](https://github.com/ArthurHeitmann/arctic_shift) research archive, since Reddit's own API now requires pre-approved apps) and public Bluesky posts. The repo contains the anonymised corpus (`data/corpus.sqlite`): no author names or channel IDs are stored, and the pipeline strips @handles, e-mail addresses and URLs from text (heuristic regex; open an issue if you spot a leftover handle). The `parent_context` column holds the video title and channel name (public creators), the Reddit post title and subreddit, or the Bluesky root post's link title / opening text. Bluesky item ids are hashed, but Bluesky `url`s necessarily contain the author's DID (that is how bsky.app links work).
 
-Deliberately **not** committed: `data/cache/` (raw YouTube API responses, which include commenter display names and channel IDs), `data/*.npz` (regenerable embeddings), and intermediate files.
+Deliberately **not** committed: `data/cache/` (raw API responses, which include author names and IDs), `data/*.npz` (regenerable embeddings), and intermediate files.
 
 Data derived from public comments is shared for research purposes. If you are quoted and want a comment removed, open an issue.
 
@@ -100,14 +107,15 @@ About $1.40 of Claude usage and about 600 YouTube API quota units for a 60-video
 
 ## Limitations
 
-- **Sampling bias.** Videos come from YouTube search for our keywords; this over-represents popular, sensational content and its commenters. It is not representative of Poles.
-- **Per-video concentration.** Check the "1 video" column in the report before treating a theme as a general concern.
+- **Sampling bias.** Videos come from YouTube search for our keywords; this over-represents popular, sensational content and its commenters. Reddit's Polish subreddits skew young, urban and tech-literate; Polish Bluesky is small and skews toward journalists, academics and the liberal left, with many news/marketing accounts. None of it is representative of Poles.
+- **Engagement isn't comparable across sources** (likes vs score vs likes); the engagement rank is log-damped, but read it within a source.
+- **Per-thread concentration.** Check the "1 thread" column in the report before treating a theme as a general concern.
 - **Model judgments.** Relevance (Haiku), clustering (HDBSCAN) and labels (Opus) are model outputs; spot-check quotes against the links.
 - **Inferred questions.** They are what the model thinks commenters need to hear, not quotes.
 
 ## Roadmap
 
-Reddit, Wykop, X via xAI, Google Trends, news-site comments (where terms of service allow).
+Wykop (needs API keys), X via xAI, Google Trends, news-site comments (where terms of service allow). Bluesky with an app password would allow deeper (paginated) search.
 
 ## License
 

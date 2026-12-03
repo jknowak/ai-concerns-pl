@@ -69,10 +69,10 @@ def run(con: sqlite3.Connection, cfg: dict) -> None:
     L.append("## 1. Ranked themes")
     L.append("")
     L.append("Ranked by size. **Eng. rank** = rank when each text counts `1 + ln(1 + likes)`. "
-             "**1 video** = share of the cluster coming from its single biggest source video/thread "
+             "**1 thread** = share of the cluster coming from its single biggest source video / Reddit post / Bluesky thread "
              "(high → one piece of content may be driving the theme). **Coh.** = model-judged coherence 1–5.")
     L.append("")
-    L.append("| # | Theme (EN / PL) | Type | Topic | Size | % corpus | Eng. rank | Top source | 1 video | Coh. | Example quote |")
+    L.append("| # | Theme (EN / PL) | Type | Topic | Size | % corpus | Eng. rank | Sources | 1 thread | Coh. | Example quote |")
     L.append("|---|---|---|---|---|---|---|---|---|---|---|")
     for _, r in df.iterrows():
         q = r.quotes[0]["text"] if r.quotes else ""
@@ -126,14 +126,26 @@ def run(con: sqlite3.Connection, cfg: dict) -> None:
     L.append("")
     skipped = pd.read_sql("SELECT stage, note FROM runs WHERE note LIKE 'SKIPPED%' ORDER BY at DESC", con)
     skipped = skipped.drop_duplicates("stage")
-    planned = ["reddit", "wykop", "x (xAI)", "google trends", "news-site comments"]
+    planned = ["wykop (needs API keys)", "x (xAI)", "google trends", "news-site comments"]
+    present = set(items.source.unique())
+    bias = {
+        "youtube": "**YouTube** comments come from videos YouTube's search ranks for our keywords "
+                   "(over-represents popular/sensational content); comment order is 'relevance', which "
+                   "favours liked comments.",
+        "reddit": "**Reddit** comes from Polish subreddits (via the Arctic Shift archive), from posts whose "
+                  "title/text matches our keywords, most-commented first. r/Polska skews young, urban, "
+                  "male and tech-literate.",
+        "bluesky": "**Bluesky** comes from posts the author tagged as Polish matching our keywords "
+                   "('top' ranking) plus reply threads under the most-discussed ones. The Polish Bluesky "
+                   "user base is small and skews toward journalists, academics and the liberal left.",
+    }
     L += [
-        "- **Sampling bias.** YouTube comments are drawn from videos YouTube's search ranks for our "
-        "keywords, so they over-represent popular/sensational AI content and the people who comment "
-        "on it. Comment order is YouTube's 'relevance', which favours liked comments. This is not a "
-        "representative sample of Polish internet users, let alone of Poles.",
-        "- **Per-video concentration.** Commenters react to the specific video; check the '1 video' "
-        "column before reading a theme as a general public concern.",
+        "- **Sampling bias.** " + " ".join(v for k, v in bias.items() if k in present)
+        + " None of this is a representative sample of Polish internet users, let alone of Poles.",
+        "- **Engagement is not comparable across sources** (YouTube likes vs Reddit score vs Bluesky "
+        "likes); the log-damped engagement rank softens but does not remove this.",
+        "- **Per-thread concentration.** Commenters react to the specific video or post; check the "
+        "'1 thread' column before reading a theme as a general public concern.",
         "- **Pipeline judgments.** AI-relevance (Claude Haiku), clustering (HDBSCAN; noise is excluded) "
         "and labels/questions (Claude Opus) are model outputs; spot-check quotes against links.",
         "- **Anonymisation.** No author names are stored; @handles and URLs are stripped from text. "
